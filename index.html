@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram - Consórcio Embracon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fafafa;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            color: #000;
+        }
+
+        .instagram-container {
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px 0;
+            background: #fafafa;
+        }
+
+        .feed {
+            width: 100%;
+            max-width: 470px;
+        }
+
+        .post {
+            background: white;
+            margin-bottom: 24px;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            justify-content: space-between;
+        }
+
+        .post-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .user-info h3 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #000;
+        }
+
+        .user-info p {
+            font-size: 12px;
+            color: #65676b;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .post-options {
+            cursor: pointer;
+            font-size: 20px;
+            color: #000;
+        }
+
+        .post-image {
+            width: 100%;
+            display: block;
+            background: #f0f0f0;
+        }
+
+        .post-interactions {
+            padding: 0 16px;
+            padding-top: 8px;
+        }
+
+        .interaction-icons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .icon-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .icon {
+            cursor: pointer;
+            font-size: 24px;
+            transition: transform 0.2s, opacity 0.2s;
+            color: #000;
+            user-select: none;
+        }
+
+        .icon:hover {
+            opacity: 0.6;
+        }
+
+        .icon.liked {
+            color: #ed4956;
+        }
+
+        .likes {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .caption {
+            font-size: 14px;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .caption-user {
+            font-weight: 600;
+        }
+
+        .caption-link {
+            color: #00376b;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .caption-link:hover {
+            color: #003a7f;
+        }
+
+        .view-comments {
+            font-size: 14px;
+            color: #65676b;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+
+        .cta-button {
+            background: linear-gradient(90deg, #E1306C 0%, #C13584 25%, #833AB4 50%, #FD1D1D 100%);
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            width: 100%;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 24px;
+            margin: 8px 0;
+            transition: opacity 0.2s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cta-button:hover {
+            opacity: 0.9;
+        }
+
+        .add-comment {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 0;
+            border-top: 1px solid #efefef;
+            margin-top: 8px;
+        }
+
+        .add-comment input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+            background: transparent;
+            color: #65676b;
+        }
+
+        .add-comment input::placeholder {
+            color: #65676b;
+        }
+
+        .heart-animation {
+            position: fixed;
+            pointer-events: none;
+            font-size: 60px;
+            animation: float-up 0.6s ease-out forwards;
+            filter: drop-shadow(0 0 2px rgba(0,0,0,0.1));
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(0.8);
+            }
+        }
+
+        .badge {
+            background: #ffd700;
+            color: #000;
+            padding: 3px 8px;
+            border-radius: 2px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .instagram-container {
+                padding: 0;
+            }
+
+            .feed {
+                max-width: 100%;
+            }
+
+            .post {
+                border-left: none;
+                border-right: none;
+                border-radius: 0;
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="instagram-container">
+        <div class="feed">
+            <div class="post" id="mainPost">
+                <!-- Post Header -->
+                <div class="post-header">
+                    <div class="post-user">
+                        <div class="profile-pic">E</div>
+                        <div class="user-info">
+                            <h3>Consórcio Embracon <span class="badge">PATROCINADO</span></h3>
+                            <p>Patrocinado</p>
+                        </div>
+                    </div>
+                    <div class="post-options">⋯</div>
+                </div>
+
+                <!-- Post Image -->
+                <img src="/carro embracon.jpg" alt="Consórcio Embracon" class="post-image" id="postImage">
+
+                <!-- Post Interactions -->
+                <div class="post-interactions">
+                    <div class="interaction-icons">
+                        <div class="icon-group">
+                            <span class="icon" id="likeBtn" title="Curtir">🤍</span>
+                            <span class="icon" title="Comentar">💬</span>
+                            <span class="icon" title="Compartilhar">📤</span>
+                        </div>
+                        <span class="icon" title="Salvar">🔖</span>
+                    </div>
+
+                    <div class="likes" id="likeCount">
+                        <strong id="likeNumber">0</strong> curtidas
+                    </div>
+
+                    <div class="caption">
+                        <span class="caption-user">Consórcio Embracon</span>
+                        <br>
+                        Seu próximo carro está mais perto do que você imagina.
+                    </div>
+
+                    <div class="view-comments">Ver todos os comentários</div>
+
+                    <a href="https://wa.me/5511987654321?text=Olá!%20Gostaria%20de%20simular%20um%20consórcio%20de%20carro" 
+                       class="cta-button" target="_blank">
+                        Simule consórcio de carro
+                    </a>
+
+                    <div style="text-align: center; margin-top: 8px; margin-bottom: 12px;">
+                        <a href="https://www.embracon.com.br" target="_blank" class="caption-link">
+                            www.embracon.com.br
+                        </a>
+                    </div>
+
+                    <div class="add-comment">
+                        <span style="font-size: 20px;">😊</span>
+                        <input type="text" placeholder="Adicione um comentário..." readonly>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Efeito de duplo clique para curtir
+        const postImage = document.getElementById('postImage');
+        const likeBtn = document.getElementById('likeBtn');
+        const likeNumber = document.getElementById('likeNumber');
+        let isLiked = false;
+        let likeCount = 0;
+
+        postImage.addEventListener('dblclick', function(e) {
+            if (!isLiked) {
+                toggleLike();
+                createHeartAnimation(e);
+            }
+        });
+
+        likeBtn.addEventListener('click', toggleLike);
+
+        function toggleLike() {
+            isLiked = !isLiked;
+            if (isLiked) {
+                likeBtn.textContent = '❤️';
+                likeCount = Math.floor(Math.random() * 5000) + 5000;
+                likeBtn.classList.add('liked');
+            } else {
+                likeBtn.textContent = '🤍';
+                likeCount = 0;
+                likeBtn.classList.remove('liked');
+            }
+            likeNumber.textContent = likeCount.toLocaleString('pt-BR');
+        }
+
+        function createHeartAnimation(e) {
+            const heart = document.createElement('div');
+            heart.textContent = '❤️';
+            heart.className = 'heart-animation';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 600);
+        }
+
+        // Log do clique no botão CTA
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('cta-button')) {
+                console.log('🎯 Redirecionando para WhatsApp...');
+            }
+        });
+
+        // Carrega a imagem real se disponível (você pode colocar a URL da imagem aqui)
+        // Exemplo: postImage.src = 'URL_DA_IMAGEM_DO_CARRO';
+    </script>
+</body>
+</html>
